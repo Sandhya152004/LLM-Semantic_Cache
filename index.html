@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Semantic Cache</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CLOUDFLARE · LLM INFRASTRUCTURE</div>
+        <h1>LLM Semantic Cache</h1>
+        <p class="subtitle">
+          High-confidence answer reuse before LLM inference.
+        </p>
+      </div>
+
+      <div class="header-right">
+        <div class="page-nav">
+          <a href="index.html" class="active">Live Demo</a>
+          <a href="stats.html">Statistics</a>
+        </div>
+
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Worker online
+        </div>
+      </div>
+    </header>
+
+
+    <main>
+
+      <!-- =========================
+           LIVE DEMO
+           ========================= -->
+
+      <section class="hero-grid">
+
+        <div class="card query-card">
+          <div class="section-label">ASK A QUESTION</div>
+
+          <label for="subject">Subject</label>
+
+          <select id="subject">
+            <option>biology</option>
+            <option>chemistry</option>
+            <option>mathematics</option>
+            <option>physics</option>
+            <option>astronomy</option>
+            <option>computer-science</option>
+          </select>
+
+          <label for="question">Student question</label>
+
+          <textarea
+            id="question"
+            rows="6"
+            placeholder="e.g. What does photosynthesis mean?"
+          ></textarea>
+
+          <button id="askBtn" class="primary-btn">
+            <span id="btnText">Ask Question</span>
+            <span id="spinner" class="spinner hidden"></span>
+          </button>
+
+          <div class="examples">
+            <button
+              data-question="What is photosynthesis?"
+              data-subject="biology"
+            >
+              What is photosynthesis?
+            </button>
+
+            <button
+              data-question="What does photosynthesis mean?"
+              data-subject="biology"
+            >
+              Paraphrase example
+            </button>
+
+            <button
+              data-question="What is an ecosystem?"
+              data-subject="biology"
+            >
+              New question
+            </button>
+          </div>
+        </div>
+
+
+        <!-- REQUEST PATH -->
+
+        <div class="card architecture-card">
+          <div class="section-label">REQUEST PATH</div>
+
+          <div id="pathDiagram" class="path-diagram">
+
+            <div class="node active">QUESTION</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="node">L1 KV EXACT CACHE</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="node">BGE-SMALL EMBEDDING</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="node">VECTORIZE + SAFETY GUARDS</div>
+
+            <div class="arrow">↓</div>
+
+            <div class="node">HIGH-CONFIDENCE MATCH?</div>
+
+            <div class="branch">
+
+              <div>
+                <span class="branch-label hit">YES</span>
+                <span class="arrow">→</span>
+                <span class="node small">CACHED ANSWER</span>
+              </div>
+
+              <div>
+                <span class="branch-label miss">NO</span>
+                <span class="arrow">→</span>
+                <span class="node small">LLM FALLBACK</span>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- RESULT -->
+
+      <section id="resultSection" class="card result-card hidden">
+
+        <div class="result-header">
+
+          <div>
+            <div class="section-label">RESULT</div>
+            <h2 id="resultTitle">Cache response</h2>
+          </div>
+
+          <div id="pathBadge" class="path-badge">—</div>
+
+        </div>
+
+        <div class="answer-box">
+
+          <div class="answer-label">ANSWER</div>
+
+          <div id="answer" class="answer"></div>
+
+        </div>
+
+        <div id="metrics" class="metrics"></div>
+
+      </section>
+
+
+      <!-- =========================
+           FINAL EVALUATION
+           ========================= -->
+
+      <section class="stats-grid">
+
+        <div class="card stat-card">
+          <div class="stat-label">EXACT CACHE</div>
+          <div class="stat-value">454 ms</div>
+          <div class="stat-note">
+            Average · 10 exact repeats
+          </div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">SEMANTIC RECALL</div>
+          <div class="stat-value">90%</div>
+          <div class="stat-note">
+            9 / 10 paraphrases
+          </div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">EXACT CACHE COST</div>
+          <div class="stat-value">~132×</div>
+          <div class="stat-note">
+            Modeled marginal reduction
+          </div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">FALSE-HIT RATE</div>
+          <div class="stat-value">0%</div>
+          <div class="stat-note">
+            0 / 10 hard negatives
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           HOW IT WORKS
+           ========================= -->
+
+      <section class="card info-card">
+
+        <div>
+          <div class="section-label">HOW IT WORKS</div>
+          <h2>Three-tier inference path</h2>
+        </div>
+
+        <div class="tiers">
+
+          <div class="tier">
+            <span class="tier-number">01</span>
+
+            <div>
+              <strong>L1 · Exact KV</strong>
+
+              <p>
+                Instant reuse for identical normalized questions.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="tier">
+            <span class="tier-number">02</span>
+
+            <div>
+              <strong>L2 · Semantic cache</strong>
+
+              <p>
+                BGE-small + Vectorize + subject/number/operation guards.
+              </p>
+            </div>
+          </div>
+
+
+          <div class="tier">
+            <span class="tier-number">03</span>
+
+            <div>
+              <strong>L3 · LLM fallback</strong>
+
+              <p>
+                Generate and store a new answer when confidence is insufficient.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <footer>
+      <span>Worker: my-cache.llm-cache.workers.dev</span>
+      <span>Threshold: 0.88</span>
+      <span>Final 40-case evaluation</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>

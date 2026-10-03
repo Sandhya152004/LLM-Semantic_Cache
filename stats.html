@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Semantic Cache — Statistics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app-shell">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CLOUDFLARE WORKER · VECTORIZE · KV</div>
+        <h1>Cache Statistics</h1>
+        <p class="subtitle">
+          Evaluation results, runtime performance, and cost modeling.
+        </p>
+      </div>
+
+      <div class="page-nav">
+        <a href="index.html">Live Demo</a>
+        <a href="stats.html" class="active">Statistics</a>
+      </div>
+    </header>
+
+
+    <!-- =========================================
+         PRIMARY: OFFLINE EVALUATION
+         ========================================= -->
+
+    <section>
+      <div class="section-label">CACHE EVALUATION</div>
+
+      <div class="stats-grid evaluation-primary">
+
+        <div class="card stat-card featured">
+          <div class="stat-label">EXACT CACHE HIT RATE</div>
+          <div class="stat-value">100%</div>
+          <div class="stat-note">
+            10 / 10 exact repeats
+          </div>
+        </div>
+
+        <div class="card stat-card featured">
+          <div class="stat-label">SEMANTIC RECALL</div>
+          <div class="stat-value">90%</div>
+          <div class="stat-note">
+            9 / 10 paraphrases
+          </div>
+        </div>
+
+        <div class="card stat-card featured">
+          <div class="stat-label">FALSE-HIT RATE</div>
+          <div class="stat-value">0%</div>
+          <div class="stat-note">
+            0 / 10 hard negatives
+          </div>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-label">PRODUCTION THRESHOLD</div>
+          <div class="stat-value">0.88</div>
+          <div class="stat-note">
+            With semantic guards
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         RUNTIME TRAFFIC
+         ========================================= -->
+
+    <section class="card stats-section">
+      <div class="section-label">RUNTIME TRAFFIC</div>
+      <h2>Live system statistics</h2>
+
+      <p class="section-description">
+        These values represent accumulated requests handled by the deployed
+        Worker, including development and testing traffic.
+      </p>
+
+      <div class="runtime-grid">
+
+        <div class="metric">
+          <div class="metric-label">CACHE HIT RATE</div>
+          <div class="metric-value" id="cacheHitRate">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">TOTAL REQUESTS</div>
+          <div class="metric-value" id="totalRequests">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">EXACT HITS · L1</div>
+          <div class="metric-value" id="exactHits">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">SEMANTIC HITS · L2</div>
+          <div class="metric-value" id="semanticHits">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">LLM FALLBACKS</div>
+          <div class="metric-value" id="misses">—</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">LLM CALLS AVOIDED</div>
+          <div class="metric-value" id="llmCallsAvoided">—</div>
+        </div>
+
+      </div>
+
+      <div class="runtime-note">
+        Runtime traffic is shown separately from the controlled evaluation
+        above so development/testing requests do not affect the benchmark
+        results.
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         LATENCY
+         ========================================= -->
+
+    <section class="card stats-section">
+      <div class="section-label">LATENCY BENCHMARK</div>
+      <h2>Response path performance</h2>
+
+      <div class="latency-grid">
+
+        <div class="latency-item">
+          <div class="latency-value">454 ms</div>
+          <div class="latency-label">Exact cache</div>
+          <div class="stat-note">
+            L1 · KV lookup
+          </div>
+        </div>
+
+        <div class="latency-item">
+          <div class="latency-value">3.40 s</div>
+          <div class="latency-label">Semantic cache</div>
+          <div class="stat-note">
+            Embedding + Vectorize
+          </div>
+        </div>
+
+        <div class="latency-item">
+          <div class="latency-value">12.67 s</div>
+          <div class="latency-label">LLM fallback</div>
+          <div class="stat-note">
+            Embedding + LLM generation
+          </div>
+        </div>
+
+      </div>
+
+      <div class="evaluation-note">
+        Values are averages from the final 40-case end-to-end evaluation.
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         COST MODEL
+         ========================================= -->
+
+    <section class="card stats-section">
+      <div class="section-label">COST MODEL</div>
+      <h2>Modeled marginal cache cost</h2>
+
+      <div class="cost-grid">
+
+        <div class="metric cost-highlight">
+          <div class="metric-label">EXACT CACHE</div>
+          <div class="metric-value">~132× lower</div>
+          <div class="stat-note">
+            Compared with an LLM request
+          </div>
+        </div>
+
+        <div class="metric cost-highlight">
+          <div class="metric-label">SEMANTIC CACHE</div>
+          <div class="metric-value">~6.6× lower</div>
+          <div class="stat-note">
+            Compared with an LLM request
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">LLM MISS COST</div>
+          <div class="metric-value">$0.000066</div>
+          <div class="stat-note">
+            Modeled average
+          </div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">EXACT HIT COST</div>
+          <div class="metric-value">$0.00000050</div>
+          <div class="stat-note">
+            Modeled KV read
+          </div>
+        </div>
+
+      </div>
+
+      <p class="model-note">
+        Cost figures are modeled estimates using API/list-price assumptions,
+        not direct Cloudflare billing measurements. Exact and semantic cache
+        paths include their respective cache/embedding operations.
+      </p>
+    </section>
+
+
+    <!-- =========================================
+         THRESHOLD EVALUATION
+         ========================================= -->
+
+    <section class="card stats-section">
+      <div class="section-label">THRESHOLD EVALUATION</div>
+      <h2>Why the production threshold is 0.88</h2>
+
+      <div class="threshold-box">
+
+        <div class="threshold-main">
+          <div class="threshold-number">0.88</div>
+          <div>
+            <div class="threshold-title">
+              Production similarity threshold
+            </div>
+            <div class="stat-note">
+              Used together with semantic guards
+            </div>
+          </div>
+        </div>
+
+        <div class="threshold-text">
+          The threshold was evaluated against 66 labeled question pairs.
+          At 0.88 with the semantic guards enabled, the evaluation produced
+          a 72% hit rate with 0% false hits on that dataset.
+        </div>
+
+      </div>
+
+      <div class="guard-grid">
+
+        <div class="guard-item">
+          <strong>Subject guard</strong>
+          <span>Prevents unrelated subject matches.</span>
+        </div>
+
+        <div class="guard-item">
+          <strong>Number guard</strong>
+          <span>Protects questions where numeric values change.</span>
+        </div>
+
+        <div class="guard-item">
+          <strong>Operation guard</strong>
+          <span>Distinguishes operations such as area and perimeter.</span>
+        </div>
+
+        <div class="guard-item">
+          <strong>Comparison guard</strong>
+          <span>Protects comparison questions from mismatched entities.</span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================
+         EVALUATION SUMMARY
+         ========================================= -->
+
+    <section class="card stats-section">
+      <div class="section-label">FINAL EVALUATION</div>
+      <h2>40-case end-to-end test</h2>
+
+      <div class="evaluation-grid">
+
+        <div class="evaluation-item">
+          <div class="evaluation-value">10 / 10</div>
+          <div class="evaluation-label">Exact repeats</div>
+          <div class="stat-note">100% exact hits</div>
+        </div>
+
+        <div class="evaluation-item">
+          <div class="evaluation-value">9 / 10</div>
+          <div class="evaluation-label">Semantic paraphrases</div>
+          <div class="stat-note">90% semantic recall</div>
+        </div>
+
+        <div class="evaluation-item">
+          <div class="evaluation-value">0 / 10</div>
+          <div class="evaluation-label">Hard negatives</div>
+          <div class="stat-note">0% false hits</div>
+        </div>
+
+        <div class="evaluation-item">
+          <div class="evaluation-value">40</div>
+          <div class="evaluation-label">Total test cases</div>
+          <div class="stat-note">10 + 10 + 10 + 10</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <footer>
+      <span>
+        LLM Semantic Cache · Cloudflare Workers + KV + Vectorize
+      </span>
+
+      <span id="updatedAt">
+        Loading runtime statistics…
+      </span>
+    </footer>
+
+  </main>
+
+
+  <script>
+    const STATS_URL =
+      "https://my-cache.llm-cache.workers.dev/stats";
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.textContent = value;
+      }
+    }
+
+    function percent(value) {
+      if (value == null || Number.isNaN(Number(value))) {
+        return "—";
+      }
+
+      return `${(Number(value) * 100).toFixed(1)}%`;
+    }
+
+    async function loadRuntimeStats() {
+      try {
+        const response = await fetch(STATS_URL);
+
+        if (!response.ok) {
+          throw new Error(
+            `Stats request failed (${response.status})`
+          );
+        }
+
+        const data = await response.json();
+
+        setText(
+          "cacheHitRate",
+          percent(data.cache_hit_rate)
+        );
+
+        setText(
+          "totalRequests",
+          data.total_requests ?? "—"
+        );
+
+        setText(
+          "llmCallsAvoided",
+          data.llm_calls_avoided ?? "—"
+        );
+
+        const exact =
+          data.operations?.exact;
+
+        const semantic =
+          data.operations?.semantic;
+
+        const miss =
+          data.operations?.miss;
+
+        setText(
+          "exactHits",
+          exact?.count ??
+          data.exact_hits ??
+          "—"
+        );
+
+        setText(
+          "semanticHits",
+          semantic?.count ??
+          data.semantic_hits ??
+          "—"
+        );
+
+        setText(
+          "misses",
+          miss?.count ??
+          data.misses ??
+          "—"
+        );
+
+        setText(
+          "updatedAt",
+          `Runtime stats updated: ${
+            new Date().toLocaleTimeString()
+          }`
+        );
+
+      } catch (error) {
+
+        console.error(error);
+
+        setText(
+          "updatedAt",
+          "Runtime statistics unavailable"
+        );
+      }
+    }
+
+    loadRuntimeStats();
+  </script>
+
+</body>
+</html>
