@@ -1,40 +1,51 @@
-# LLM Semantic Cache — Recruiter Demo UI
+# LLM Semantic Cache
 
-A thin frontend for the Cloudflare Worker semantic-cache project.
+A production-style semantic caching layer for LLM-powered question answering, built with Cloudflare Workers, KV, Vectorize, and Workers AI.
 
-## Architecture
+The system avoids unnecessary LLM inference by first checking for an exact match and then searching for a high-confidence semantic match before falling back to the LLM.
 
-The frontend calls:
+## Live Demo
 
-`https://my-cache.llm-cache.workers.dev`
+**Live application:**  
+https://llm-semantic-cache-ui.pages.dev/
 
-The backend remains responsible for:
+**Statistics dashboard:**  
+https://llm-semantic-cache-ui.pages.dev/stats.html
 
-1. L1 exact KV lookup
-2. BGE-small embedding
-3. Vectorize semantic retrieval
-4. semantic safety guards
-5. LLM fallback
-6. answer caching and semantic-vector storage
+---
 
-The frontend does not contain or duplicate cache logic.
+## Overview
 
-## Run locally
+Repeated and semantically similar questions often result in unnecessary LLM inference.
 
-Because this is a static frontend, it can be served with any static server.
+This project implements a two-level cache:
 
-For example:
-
-```bash
-python -m http.server 5500
-```
-
-Then open:
-
-`http://localhost:5500`
-
-## Important
-
-The Worker currently returns normal JSON responses but does not expose CORS headers in the pasted Worker code. If the UI is hosted on a different origin, the browser will require CORS headers from the Worker.
-
-This does not affect the backend logic. Add only the minimal CORS handling when connecting the deployed UI.
+```text
+                    User Question
+                         │
+                         ▼
+                Normalize Question
+                         │
+                         ▼
+                  L1 · KV Exact Cache
+                    │           │
+                   HIT         MISS
+                    │           │
+                    │           ▼
+                    │      BGE-small Embedding
+                    │           │
+                    │           ▼
+                    │      Vectorize Search
+                    │           │
+                    │           ▼
+                    │     Semantic Guards
+                    │           │
+                    │      High Confidence?
+                    │        /        \
+                    │      YES         NO
+                    │       │           │
+                    ▼       ▼           ▼
+                 Cached Answer      LLM Fallback
+                                     │
+                                     ▼
+                              Store for Reuse
