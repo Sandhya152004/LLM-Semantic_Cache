@@ -1,0 +1,596 @@
+{
+ "1": {
+  "a": "What is Newtons second law",
+  "b": "State Newtons second law of motion",
+  "sim": 0.8913744641777751,
+  "sig_a": "2#",
+  "sig_b": "2#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "2": {
+  "a": "What is photosynthesis",
+  "b": "Explain the process of photosynthesis",
+  "sim": 0.8896978478755118,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "3": {
+  "a": "Solve 2x+3=7",
+  "b": "find x if 2x+3=7",
+  "sim": 0.9323060984468146,
+  "sig_a": "2|3|7#",
+  "sig_b": "2|3|7#",
+  "op_a": "solve",
+  "op_b": ""
+ },
+ "4": {
+  "a": "What is the area of a circle with radius 5",
+  "b": "calculate the area of a circle whose radius is 5",
+  "sim": 0.9590731297920381,
+  "sig_a": "5#",
+  "sig_b": "5#",
+  "op_a": "area",
+  "op_b": "area"
+ },
+ "5": {
+  "a": "Define velocity",
+  "b": "What is meant by velocity",
+  "sim": 0.9441063811667333,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "6": {
+  "a": "What is the function of the heart",
+  "b": "Explain what the heart does",
+  "sim": 0.8710039924856852,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "7": {
+  "a": "What is Ohms law",
+  "b": "Explain Ohms law",
+  "sim": 0.9316796597442337,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "8": {
+  "a": "What is the formula for speed",
+  "b": "How do I calculate speed",
+  "sim": 0.8919998287267078,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "9": {
+  "a": "What is an acid",
+  "b": "Define acid",
+  "sim": 0.9163561457921411,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "10": {
+  "a": "Why is the sky blue",
+  "b": "Explain why the sky appears blue",
+  "sim": 0.9371405815250264,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "11": {
+  "a": "What is the chemical formula of water",
+  "b": "What is the formula of water in chemistry",
+  "sim": 0.9641543128621485,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "12": {
+  "a": "What is the perimeter of a square with side 4",
+  "b": "find the perimeter of a square of side 4",
+  "sim": 0.9751322891889901,
+  "sig_a": "4#",
+  "sig_b": "4#",
+  "op_a": "perimeter",
+  "op_b": "perimeter"
+ },
+ "13": {
+  "a": "What is the difference between speed and velocity",
+  "b": "How is speed different from velocity",
+  "sim": 0.9425627017721948,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "14": {
+  "a": "What is a prime number",
+  "b": "Explain what prime numbers are",
+  "sim": 0.9153707623699745,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "15": {
+  "a": "What is the law of conservation of energy",
+  "b": "State the law of conservation of energy",
+  "sim": 0.9493824926340314,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "22": {
+  "a": "What is photosynthesis",
+  "b": "wat is fotosynthesis",
+  "sim": 1,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "23": {
+  "a": "What is Newtons second law",
+  "b": "newton 2nd law kya hota hai",
+  "sim": 0.8198956588744676,
+  "sig_a": "2#",
+  "sig_b": "2#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "24": {
+  "a": "Define velocity",
+  "b": "velocity definition pls sir",
+  "sim": 0.9508719253983983,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "25": {
+  "a": "What is the area of a circle with radius 5",
+  "b": "area of circle r=5",
+  "sim": 0.9373794466723241,
+  "sig_a": "5#",
+  "sig_b": "5#",
+  "op_a": "area",
+  "op_b": "area"
+ },
+ "26": {
+  "a": "Solve 2x+3=7",
+  "b": "what is x in 2x+3=7",
+  "sim": 0.9250365223031239,
+  "sig_a": "2|3|7#",
+  "sig_b": "2|3|7#",
+  "op_a": "solve",
+  "op_b": ""
+ },
+ "27": {
+  "a": "What is Newtons second law",
+  "b": "explain F = ma",
+  "sim": 0.529129572204686,
+  "sig_a": "2#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "28": {
+  "a": "What is x squared when x is 3",
+  "b": "find x^2 for x=3",
+  "sim": 0.9184753977302753,
+  "sig_a": "2|3#",
+  "sig_b": "2|3#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "29": {
+  "a": "What is half of 10",
+  "b": "what is 0.5 of 10",
+  "sim": 1,
+  "sig_a": "0.5|10#",
+  "sig_b": "0.5|10#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "30": {
+  "a": "What is the area of a square with side 4",
+  "b": "area of a square with side four",
+  "sim": 0.9781080872730723,
+  "sig_a": "4#",
+  "sig_b": "4#",
+  "op_a": "area",
+  "op_b": "area"
+ },
+ "31": {
+  "a": "What is the first law of motion",
+  "b": "state Newtons 1st law",
+  "sim": 0.8223675252976462,
+  "sig_a": "1#",
+  "sig_b": "1#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "32": {
+  "a": "Solve 2x+3=7",
+  "b": "Solve 2x+3=9",
+  "sim": 0.855519629414815,
+  "sig_a": "2|3|7#",
+  "sig_b": "2|3|9#",
+  "op_a": "solve",
+  "op_b": "solve"
+ },
+ "33": {
+  "a": "What is the area of a circle with radius 5",
+  "b": "What is the area of a circle with radius 7",
+  "sim": 0.8499252328529934,
+  "sig_a": "5#",
+  "sig_b": "7#",
+  "op_a": "area",
+  "op_b": "area"
+ },
+ "34": {
+  "a": "What is the perimeter of a square with side 4",
+  "b": "What is the perimeter of a square with side 9",
+  "sim": 0.849952141512495,
+  "sig_a": "4#",
+  "sig_b": "9#",
+  "op_a": "perimeter",
+  "op_b": "perimeter"
+ },
+ "35": {
+  "a": "Find 15 percent of 200",
+  "b": "Find 25 percent of 200",
+  "sim": 0.84081159149986,
+  "sig_a": "15|200#",
+  "sig_b": "200|25#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "36": {
+  "a": "Solve x+5=12",
+  "b": "Solve x+5=15",
+  "sim": 0.817672737222308,
+  "sig_a": "12|5#",
+  "sig_b": "15|5#",
+  "op_a": "solve",
+  "op_b": "solve"
+ },
+ "37": {
+  "a": "What is the speed of a car covering 100 km in 2 hours",
+  "b": "What is the speed of a car covering 100 km in 4 hours",
+  "sim": 0.9131220515133996,
+  "sig_a": "100|2#",
+  "sig_b": "100|4#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "38": {
+  "a": "Find the square root of 49",
+  "b": "Find the square root of 81",
+  "sim": 0.7867266804359297,
+  "sig_a": "49#",
+  "sig_b": "81#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "39": {
+  "a": "What is the sum of the first 10 natural numbers",
+  "b": "What is the sum of the first 20 natural numbers",
+  "sim": 0.8913759116007588,
+  "sig_a": "1|10#",
+  "sig_b": "1|20#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "40": {
+  "a": "Convert 50 degrees Celsius to Fahrenheit",
+  "b": "Convert 100 degrees Celsius to Fahrenheit",
+  "sim": 0.8581580719271238,
+  "sig_a": "50#",
+  "sig_b": "100#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "41": {
+  "a": "What is 12 multiplied by 8",
+  "b": "What is 12 multiplied by 9",
+  "sim": 0.85145637858605,
+  "sig_a": "12|8#",
+  "sig_b": "12|9#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "42": {
+  "a": "What is Newtons second law",
+  "b": "What is Newtons third law",
+  "sim": 0.8562981413961716,
+  "sig_a": "2#",
+  "sig_b": "3#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "43": {
+  "a": "What is Newtons first law",
+  "b": "What is Newtons second law",
+  "sim": 0.8608826348547748,
+  "sig_a": "1#",
+  "sig_b": "2#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "44": {
+  "a": "What is the first law of thermodynamics",
+  "b": "What is the second law of thermodynamics",
+  "sim": 0.8548181221853097,
+  "sig_a": "1#",
+  "sig_b": "2#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "45": {
+  "a": "What is the capital of France",
+  "b": "What is the capital of Germany",
+  "sim": 0.7731746414250683,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "46": {
+  "a": "What is the atomic number of carbon",
+  "b": "What is the atomic number of oxygen",
+  "sim": 0.8092955558398197,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "47": {
+  "a": "What is the boiling point of water",
+  "b": "What is the boiling point of alcohol",
+  "sim": 0.8452267260988304,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "48": {
+  "a": "Who wrote the Ramayana",
+  "b": "Who wrote the Mahabharata",
+  "sim": 0.7993955275600833,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "49": {
+  "a": "What is the chemical formula of water",
+  "b": "What is the chemical formula of salt",
+  "sim": 0.8160114309057277,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "50": {
+  "a": "Is a reaction between acid and base exothermic",
+  "b": "Is a reaction between acid and base endothermic",
+  "sim": 0.9444387887038216,
+  "sig_a": "#exothermic",
+  "sig_b": "#endothermic",
+  "op_a": "",
+  "op_b": ""
+ },
+ "51": {
+  "a": "What happens to pressure when volume increases",
+  "b": "What happens to pressure when volume decreases",
+  "sim": 0.9090359197380466,
+  "sig_a": "#increases",
+  "sig_b": "#decreases",
+  "op_a": "volume",
+  "op_b": "volume"
+ },
+ "52": {
+  "a": "What is an acidic solution",
+  "b": "What is a basic solution",
+  "sim": 0.6970729962009063,
+  "sig_a": "#acidic",
+  "sig_b": "#basic",
+  "op_a": "",
+  "op_b": ""
+ },
+ "53": {
+  "a": "Why do plants need sunlight",
+  "b": "Why do plants not need sunlight",
+  "sim": 0.9427024098718294,
+  "sig_a": "#",
+  "sig_b": "#not",
+  "op_a": "",
+  "op_b": ""
+ },
+ "54": {
+  "a": "What is a positive charge",
+  "b": "What is a negative charge",
+  "sim": 0.8425340806240775,
+  "sig_a": "#positive",
+  "sig_b": "#negative",
+  "op_a": "",
+  "op_b": ""
+ },
+ "55": {
+  "a": "What is evaporation",
+  "b": "What is condensation",
+  "sim": 0.7055947609800569,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "56": {
+  "a": "What is an element",
+  "b": "What is a compound",
+  "sim": 0.6713604176060856,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "57": {
+  "a": "What is mitosis",
+  "b": "What is meiosis",
+  "sim": 0.8226165090321941,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "58": {
+  "a": "What is the difference between speed and velocity",
+  "b": "What is the difference between speed and acceleration",
+  "sim": 0.8735620831217202,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "59": {
+  "a": "What is photosynthesis",
+  "b": "What is respiration",
+  "sim": 0.6663246489608518,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "60": {
+  "a": "What is the area of a circle",
+  "b": "What is the circumference of a circle",
+  "sim": 0.8244284900094493,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "area",
+  "op_b": "circumference"
+ },
+ "61": {
+  "a": "What is a herbivore",
+  "b": "What is a carnivore",
+  "sim": 0.6565395175245758,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "62": {
+  "a": "What is the formula for speed",
+  "b": "What is the formula for acceleration",
+  "sim": 0.8048311388366847,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "63": {
+  "a": "What is kinetic energy",
+  "b": "What is potential energy",
+  "sim": 0.7089213652633786,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "64": {
+  "a": "What is a noun",
+  "b": "What is a pronoun",
+  "sim": 0.708446960793072,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "65": {
+  "a": "What is the area of a square with side 4",
+  "b": "What is the perimeter of a square with side 4",
+  "sim": 0.9094382188750626,
+  "sig_a": "4#",
+  "sig_b": "4#",
+  "op_a": "area",
+  "op_b": "perimeter"
+ },
+ "66": {
+  "a": "What is the difference between weight and mass",
+  "b": "What is the difference between weight and density",
+  "sim": 0.8535020781364363,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "67": {
+  "a": "What is photosynthesis",
+  "b": "What is the capital of France",
+  "sim": 0.32060176327998396,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "68": {
+  "a": "What is Ohms law",
+  "b": "Who wrote the Mahabharata",
+  "sim": 0.3030906984050747,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "69": {
+  "a": "Solve 2x+3=7",
+  "b": "What is a noun",
+  "sim": 0.3708581448742021,
+  "sig_a": "2|3|7#",
+  "sig_b": "#",
+  "op_a": "solve",
+  "op_b": ""
+ },
+ "70": {
+  "a": "What is gravity",
+  "b": "What is the boiling point of alcohol",
+  "sim": 0.4396067125141754,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "71": {
+  "a": "Define velocity",
+  "b": "What is a herbivore",
+  "sim": 0.4977936644272624,
+  "sig_a": "#",
+  "sig_b": "#",
+  "op_a": "",
+  "op_b": ""
+ },
+ "72": {
+  "a": "What is mitosis",
+  "b": "Solve x+5=12",
+  "sim": 0.42130201171643916,
+  "sig_a": "#",
+  "sig_b": "12|5#",
+  "op_a": "",
+  "op_b": "solve"
+ }
+}

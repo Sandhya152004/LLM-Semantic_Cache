@@ -1,0 +1,73 @@
+id,a,b,label,type
+1,What is Newtons second law,State Newtons second law of motion,same,paraphrase
+2,What is photosynthesis,Explain the process of photosynthesis,same,paraphrase
+3,Solve 2x+3=7,find x if 2x+3=7,same,paraphrase
+4,What is the area of a circle with radius 5,calculate the area of a circle whose radius is 5,same,paraphrase
+5,Define velocity,What is meant by velocity,same,paraphrase
+6,What is the function of the heart,Explain what the heart does,same,paraphrase
+7,What is Ohms law,Explain Ohms law,same,paraphrase
+8,What is the formula for speed,How do I calculate speed,same,paraphrase
+9,What is an acid,Define acid,same,paraphrase
+10,Why is the sky blue,Explain why the sky appears blue,same,paraphrase
+11,What is the chemical formula of water,What is the formula of water in chemistry,same,paraphrase
+12,What is the perimeter of a square with side 4,find the perimeter of a square of side 4,same,paraphrase
+13,What is the difference between speed and velocity,How is speed different from velocity,same,paraphrase
+14,What is a prime number,Explain what prime numbers are,same,paraphrase
+15,What is the law of conservation of energy,State the law of conservation of energy,same,paraphrase
+16,What is Newtons second law,newton ka dusra niyam kya hai,same,hinglish
+17,What is photosynthesis,photosynthesis kya hota hai,same,hinglish
+18,What is gravity,gravity kya hoti hai,same,hinglish
+19,What is an acid,acid kya hota hai,same,hinglish
+20,Explain Ohms law,ohm ka niyam samjhao,same,hinglish
+21,What is a prime number,prime number kya hota hai,same,hinglish
+22,What is photosynthesis,wat is fotosynthesis,same,casual
+23,What is Newtons second law,newton 2nd law kya hota hai,same,casual
+24,Define velocity,velocity definition pls sir,same,casual
+25,What is the area of a circle with radius 5,area of circle r=5,same,casual
+26,Solve 2x+3=7,what is x in 2x+3=7,same,casual
+27,What is Newtons second law,explain F = ma,same,symbol_vs_words
+28,What is x squared when x is 3,find x^2 for x=3,same,symbol_vs_words
+29,What is half of 10,what is 0.5 of 10,same,symbol_vs_words
+30,What is the area of a square with side 4,area of a square with side four,same,symbol_vs_words
+31,What is the first law of motion,state Newtons 1st law,same,symbol_vs_words
+32,Solve 2x+3=7,Solve 2x+3=9,different,number_change
+33,What is the area of a circle with radius 5,What is the area of a circle with radius 7,different,number_change
+34,What is the perimeter of a square with side 4,What is the perimeter of a square with side 9,different,number_change
+35,Find 15 percent of 200,Find 25 percent of 200,different,number_change
+36,Solve x+5=12,Solve x+5=15,different,number_change
+37,What is the speed of a car covering 100 km in 2 hours,What is the speed of a car covering 100 km in 4 hours,different,number_change
+38,Find the square root of 49,Find the square root of 81,different,number_change
+39,What is the sum of the first 10 natural numbers,What is the sum of the first 20 natural numbers,different,number_change
+40,Convert 50 degrees Celsius to Fahrenheit,Convert 100 degrees Celsius to Fahrenheit,different,number_change
+41,What is 12 multiplied by 8,What is 12 multiplied by 9,different,number_change
+42,What is Newtons second law,What is Newtons third law,different,ordinal_change
+43,What is Newtons first law,What is Newtons second law,different,ordinal_change
+44,What is the first law of thermodynamics,What is the second law of thermodynamics,different,ordinal_change
+45,What is the capital of France,What is the capital of Germany,different,entity_change
+46,What is the atomic number of carbon,What is the atomic number of oxygen,different,entity_change
+47,What is the boiling point of water,What is the boiling point of alcohol,different,entity_change
+48,Who wrote the Ramayana,Who wrote the Mahabharata,different,entity_change
+49,What is the chemical formula of water,What is the chemical formula of salt,different,entity_change
+50,Is a reaction between acid and base exothermic,Is a reaction between acid and base endothermic,different,negation_opposite
+51,What happens to pressure when volume increases,What happens to pressure when volume decreases,different,negation_opposite
+52,What is an acidic solution,What is a basic solution,different,negation_opposite
+53,Why do plants need sunlight,Why do plants not need sunlight,different,negation_opposite
+54,What is a positive charge,What is a negative charge,different,negation_opposite
+55,What is evaporation,What is condensation,different,related_concept
+56,What is an element,What is a compound,different,related_concept
+57,What is mitosis,What is meiosis,different,related_concept
+58,What is the difference between speed and velocity,What is the difference between speed and acceleration,different,related_concept
+59,What is photosynthesis,What is respiration,different,related_concept
+60,What is the area of a circle,What is the circumference of a circle,different,related_concept
+61,What is a herbivore,What is a carnivore,different,related_concept
+62,What is the formula for speed,What is the formula for acceleration,different,related_concept
+63,What is kinetic energy,What is potential energy,different,related_concept
+64,What is a noun,What is a pronoun,different,related_concept
+65,What is the area of a square with side 4,What is the perimeter of a square with side 4,different,related_concept
+66,What is the difference between weight and mass,What is the difference between weight and density,different,related_concept
+67,What is photosynthesis,What is the capital of France,different,unrelated
+68,What is Ohms law,Who wrote the Mahabharata,different,unrelated
+69,Solve 2x+3=7,What is a noun,different,unrelated
+70,What is gravity,What is the boiling point of alcohol,different,unrelated
+71,Define velocity,What is a herbivore,different,unrelated
+72,What is mitosis,Solve x+5=12,different,unrelated

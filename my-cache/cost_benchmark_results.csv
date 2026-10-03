@@ -1,0 +1,41 @@
+label,question,subject,path,latency_ms,prompt_tokens,completion_tokens,total_tokens,llm_cost,calculated_llm_cost,score,matched
+seed,What is photosynthesis?,cost-benchmark-20261003-022130-biology,miss,13877.14,58,197,255,6.5355e-05,6.5355e-05,,
+seed,What is an acid?,cost-benchmark-20261003-022130-chemistry,miss,12583.24,58,218,276,7.1382e-05,7.1382e-05,,
+seed,What is probability?,cost-benchmark-20261003-022130-mathematics,miss,10136.06,58,151,209,5.2153e-05,5.2153e-05,,
+seed,What is gravity?,cost-benchmark-20261003-022130-physics,miss,16592.75,57,288,345,9.131999999999999e-05,9.131999999999999e-05,,
+seed,What is a prime number?,cost-benchmark-20261003-022130-mathematics,miss,14295.94,60,216,276,7.111199999999999e-05,7.111199999999999e-05,,
+seed,What is the derivative of x squared?,cost-benchmark-20261003-022130-mathematics,miss,9652.37,62,119,181,4.357699999999999e-05,4.357699999999999e-05,,
+seed,Why does the Moon have phases?,cost-benchmark-20261003-022130-astronomy,miss,12106.06,61,239,300,7.7865e-05,7.7865e-05,,
+seed,What is an exothermic reaction?,cost-benchmark-20261003-022130-chemistry,miss,11204.93,61,217,278,7.155099999999999e-05,7.155099999999999e-05,,
+seed,What is the perimeter of a square?,cost-benchmark-20261003-022130-mathematics,miss,8463.29,62,109,171,4.0707e-05,4.0707e-05,,
+seed,What is osmosis?,cost-benchmark-20261003-022130-biology,miss,11686.18,59,194,253,6.464599999999999e-05,6.464599999999999e-05,,
+exact,What is photosynthesis?,cost-benchmark-20261003-022130-biology,exact-hit,710.33,,,,,,,
+exact,What is an acid?,cost-benchmark-20261003-022130-chemistry,exact-hit,610.51,,,,,,,
+exact,What is probability?,cost-benchmark-20261003-022130-mathematics,exact-hit,817.26,,,,,,,
+exact,What is gravity?,cost-benchmark-20261003-022130-physics,exact-hit,717.21,,,,,,,
+exact,What is a prime number?,cost-benchmark-20261003-022130-mathematics,exact-hit,712.6,,,,,,,
+exact,What is the derivative of x squared?,cost-benchmark-20261003-022130-mathematics,exact-hit,713.41,,,,,,,
+exact,Why does the Moon have phases?,cost-benchmark-20261003-022130-astronomy,exact-hit,509.62,,,,,,,
+exact,What is an exothermic reaction?,cost-benchmark-20261003-022130-chemistry,exact-hit,1940.44,,,,,,,
+exact,What is the perimeter of a square?,cost-benchmark-20261003-022130-mathematics,exact-hit,619.32,,,,,,,
+exact,What is osmosis?,cost-benchmark-20261003-022130-biology,exact-hit,604.51,,,,,,,
+semantic,What does photosynthesis mean?,cost-benchmark-20261003-022130-biology,semantic-hit,2556.7,,,,,,0.92164785,what is photosynthesis?
+semantic,What exactly is an acid?,cost-benchmark-20261003-022130-chemistry,semantic-hit,2763.3,,,,,,0.9770004,what is an acid?
+semantic,What does probability mean?,cost-benchmark-20261003-022130-mathematics,semantic-hit,2109.18,,,,,,0.94149446,what is probability?
+semantic,Can you explain what gravity is?,cost-benchmark-20261003-022130-physics,semantic-hit,2494.08,,,,,,0.90883696,what is gravity?
+semantic,What do we mean by a prime number?,cost-benchmark-20261003-022130-mathematics,semantic-hit,1738.62,,,,,,0.9430842,what is a prime number?
+semantic,How do we find the derivative of x squared?,cost-benchmark-20261003-022130-mathematics,miss,11364.88,64,117,181,4.3307e-05,4.3307e-05,,
+semantic,What causes the Moon to appear in different phases?,cost-benchmark-20261003-022130-astronomy,semantic-hit,2149.22,,,,,,0.90290606,why does the moon have phases?
+semantic,What does an exothermic reaction mean?,cost-benchmark-20261003-022130-chemistry,miss,13411.54,62,188,250,6.337999999999999e-05,6.337999999999999e-05,,
+semantic,How do you define the perimeter of a square?,cost-benchmark-20261003-022130-mathematics,miss,11160.08,64,133,197,4.7898999999999997e-05,4.7898999999999997e-05,,
+semantic,Can you explain the process of osmosis?,cost-benchmark-20261003-022130-biology,miss,12282.73,63,210,273,6.9846e-05,6.9846e-05,,
+miss,Explain the Doppler effect.,cost-benchmark-20261003-022130-physics,miss,19147.35,60,346,406,0.000108422,0.000108422,,
+miss,What is the pH scale?,cost-benchmark-20261003-022130-chemistry,miss,12388.88,59,198,257,6.579399999999999e-05,6.579399999999999e-05,,
+miss,Explain Bayes theorem.,cost-benchmark-20261003-022130-mathematics,miss,14437.29,60,211,271,6.9677e-05,6.9677e-05,,
+miss,What is an electric field?,cost-benchmark-20261003-022130-physics,miss,14743.41,59,251,310,8.100499999999999e-05,8.100499999999999e-05,,
+miss,What is DNA replication?,cost-benchmark-20261003-022130-biology,miss,13617.85,58,205,263,6.765099999999999e-05,6.765099999999999e-05,,
+miss,What is an isotope?,cost-benchmark-20261003-022130-chemistry,miss,9211.71,59,149,208,5.1730999999999996e-05,5.1730999999999996e-05,,
+miss,What is a matrix in mathematics?,cost-benchmark-20261003-022130-mathematics,miss,10033.4,61,166,227,5.6914e-05,5.6914e-05,,
+miss,Explain conservation of momentum.,cost-benchmark-20261003-022130-physics,miss,14334.67,59,267,326,8.559699999999999e-05,8.559699999999999e-05,,
+miss,What is machine learning?,cost-benchmark-20261003-022130-computer-science,miss,13105.95,60,203,263,6.7381e-05,6.7381e-05,,
+miss,What is an ecosystem?,cost-benchmark-20261003-022130-biology,miss,12554.64,58,173,231,5.8466999999999994e-05,5.8466999999999994e-05,,

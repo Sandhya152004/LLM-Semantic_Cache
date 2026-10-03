@@ -1,0 +1,67 @@
+id,a,b,label,type,similarity,guard_match
+1,What is Newtons second law,State Newtons second law of motion,same,paraphrase,0.8914,True
+2,What is photosynthesis,Explain the process of photosynthesis,same,paraphrase,0.8897,True
+3,Solve 2x+3=7,find x if 2x+3=7,same,paraphrase,0.9323,False
+4,What is the area of a circle with radius 5,calculate the area of a circle whose radius is 5,same,paraphrase,0.9591,True
+5,Define velocity,What is meant by velocity,same,paraphrase,0.9441,True
+6,What is the function of the heart,Explain what the heart does,same,paraphrase,0.871,True
+7,What is Ohms law,Explain Ohms law,same,paraphrase,0.9317,True
+8,What is the formula for speed,How do I calculate speed,same,paraphrase,0.892,True
+9,What is an acid,Define acid,same,paraphrase,0.9164,True
+10,Why is the sky blue,Explain why the sky appears blue,same,paraphrase,0.9371,True
+11,What is the chemical formula of water,What is the formula of water in chemistry,same,paraphrase,0.9642,True
+12,What is the perimeter of a square with side 4,find the perimeter of a square of side 4,same,paraphrase,0.9751,True
+13,What is the difference between speed and velocity,How is speed different from velocity,same,paraphrase,0.9426,False
+14,What is a prime number,Explain what prime numbers are,same,paraphrase,0.9154,True
+15,What is the law of conservation of energy,State the law of conservation of energy,same,paraphrase,0.9494,True
+22,What is photosynthesis,wat is fotosynthesis,same,casual,1,True
+23,What is Newtons second law,newton 2nd law kya hota hai,same,casual,0.8199,True
+24,Define velocity,velocity definition pls sir,same,casual,0.9509,True
+25,What is the area of a circle with radius 5,area of circle r=5,same,casual,0.9374,True
+26,Solve 2x+3=7,what is x in 2x+3=7,same,casual,0.925,False
+27,What is Newtons second law,explain F = ma,same,symbol_vs_words,0.5291,False
+28,What is x squared when x is 3,find x^2 for x=3,same,symbol_vs_words,0.9185,True
+29,What is half of 10,what is 0.5 of 10,same,symbol_vs_words,1,True
+30,What is the area of a square with side 4,area of a square with side four,same,symbol_vs_words,0.9781,True
+31,What is the first law of motion,state Newtons 1st law,same,symbol_vs_words,0.8224,True
+32,Solve 2x+3=7,Solve 2x+3=9,different,number_change,0.8555,False
+33,What is the area of a circle with radius 5,What is the area of a circle with radius 7,different,number_change,0.8499,False
+34,What is the perimeter of a square with side 4,What is the perimeter of a square with side 9,different,number_change,0.85,False
+35,Find 15 percent of 200,Find 25 percent of 200,different,number_change,0.8408,False
+36,Solve x+5=12,Solve x+5=15,different,number_change,0.8177,False
+37,What is the speed of a car covering 100 km in 2 hours,What is the speed of a car covering 100 km in 4 hours,different,number_change,0.9131,False
+38,Find the square root of 49,Find the square root of 81,different,number_change,0.7867,False
+39,What is the sum of the first 10 natural numbers,What is the sum of the first 20 natural numbers,different,number_change,0.8914,False
+40,Convert 50 degrees Celsius to Fahrenheit,Convert 100 degrees Celsius to Fahrenheit,different,number_change,0.8582,False
+41,What is 12 multiplied by 8,What is 12 multiplied by 9,different,number_change,0.8515,False
+42,What is Newtons second law,What is Newtons third law,different,ordinal_change,0.8563,False
+43,What is Newtons first law,What is Newtons second law,different,ordinal_change,0.8609,False
+44,What is the first law of thermodynamics,What is the second law of thermodynamics,different,ordinal_change,0.8548,False
+45,What is the capital of France,What is the capital of Germany,different,entity_change,0.7732,True
+46,What is the atomic number of carbon,What is the atomic number of oxygen,different,entity_change,0.8093,True
+47,What is the boiling point of water,What is the boiling point of alcohol,different,entity_change,0.8452,True
+48,Who wrote the Ramayana,Who wrote the Mahabharata,different,entity_change,0.7994,True
+49,What is the chemical formula of water,What is the chemical formula of salt,different,entity_change,0.816,True
+50,Is a reaction between acid and base exothermic,Is a reaction between acid and base endothermic,different,negation_opposite,0.9444,False
+51,What happens to pressure when volume increases,What happens to pressure when volume decreases,different,negation_opposite,0.909,False
+52,What is an acidic solution,What is a basic solution,different,negation_opposite,0.6971,False
+53,Why do plants need sunlight,Why do plants not need sunlight,different,negation_opposite,0.9427,False
+54,What is a positive charge,What is a negative charge,different,negation_opposite,0.8425,False
+55,What is evaporation,What is condensation,different,related_concept,0.7056,True
+56,What is an element,What is a compound,different,related_concept,0.6714,True
+57,What is mitosis,What is meiosis,different,related_concept,0.8226,True
+58,What is the difference between speed and velocity,What is the difference between speed and acceleration,different,related_concept,0.8736,False
+59,What is photosynthesis,What is respiration,different,related_concept,0.6663,True
+60,What is the area of a circle,What is the circumference of a circle,different,related_concept,0.8244,False
+61,What is a herbivore,What is a carnivore,different,related_concept,0.6565,True
+62,What is the formula for speed,What is the formula for acceleration,different,related_concept,0.8048,True
+63,What is kinetic energy,What is potential energy,different,related_concept,0.7089,True
+64,What is a noun,What is a pronoun,different,related_concept,0.7084,True
+65,What is the area of a square with side 4,What is the perimeter of a square with side 4,different,related_concept,0.9094,False
+66,What is the difference between weight and mass,What is the difference between weight and density,different,related_concept,0.8535,False
+67,What is photosynthesis,What is the capital of France,different,unrelated,0.3206,True
+68,What is Ohms law,Who wrote the Mahabharata,different,unrelated,0.3031,True
+69,Solve 2x+3=7,What is a noun,different,unrelated,0.3709,False
+70,What is gravity,What is the boiling point of alcohol,different,unrelated,0.4396,True
+71,Define velocity,What is a herbivore,different,unrelated,0.4978,True
+72,What is mitosis,Solve x+5=12,different,unrelated,0.4213,False
