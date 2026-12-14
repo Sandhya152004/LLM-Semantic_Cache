@@ -94,11 +94,12 @@ function cosine(a: number[], b: number[]): number {
 }
 
 // @cf/meta/llama-3.1-8b-instruct-fp8 was deprecated on 2026-11-20.
-const LLM_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
+// Gemma 4 (thinking off) measured ~3.7 s per answer vs ~12 s for Llama 4 Scout.
+const LLM_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 // Workers AI pricing for LLM_MODEL (USD per million tokens).
-const LLM_INPUT_COST_PER_MILLION = 0.27;
-const LLM_OUTPUT_COST_PER_MILLION = 0.85;
+const LLM_INPUT_COST_PER_MILLION = 0.10;
+const LLM_OUTPUT_COST_PER_MILLION = 0.30;
 
 const STATS_KEY = "stats-clean1";
 
@@ -336,13 +337,22 @@ async function realLLM(
 
 	const res = await env.AI.run(LLM_MODEL, {
 		messages,
-		max_tokens: 400,
+		max_tokens: 250,
 		temperature: 0.2,
+		// Gemma 4 reasons before answering by default; with thinking on, the whole
+		// token budget went to hidden reasoning and the answer came back empty.
+		chat_template_kwargs: { enable_thinking: false },
 	});
 
 	return {
-		answer: res.response,
-		usage: res.usage ?? null,
+		answer: res.choices?.[0]?.message?.content ?? "",
+		usage: res.usage
+			? {
+					prompt_tokens: res.usage.prompt_tokens ?? 0,
+					completion_tokens: res.usage.completion_tokens ?? 0,
+					total_tokens: res.usage.total_tokens ?? 0,
+				}
+			: null,
 	};
 }
 
@@ -568,10 +578,12 @@ async function handleRequest(request: Request, env: any, ctx: any): Promise<Resp
 			if (ans) {
 				bumpOp(env, ctx, "kv_writes");
 
-				await env.CACHE.put(
-					exactKey,
-					ans,
-					{ expirationTtl: 60 * 60 * 24 * 90 }
+				ctx.waitUntil(
+					env.CACHE.put(
+						exactKey,
+						ans,
+						{ expirationTtl: 60 * 60 * 24 * 90 }
+					).catch((err: unknown) => console.error("Background cache write failed:", err))
 				);
 
 				bump(
@@ -615,22 +627,28 @@ async function handleRequest(request: Request, env: any, ctx: any): Promise<Resp
 
 		const id = crypto.randomUUID();
 		bumpOp(env, ctx, "kv_writes");
-		await env.CACHE.put("ans:" + id, answer, { expirationTtl: 60 * 60 * 24 * 90 });
 		bumpOp(env, ctx, "kv_writes");
-		await env.CACHE.put(exactKey, answer, { expirationTtl: 60 * 60 * 24 * 90 });
-		await env.VECTORIZE.upsert([
-			{
-				id,
-				values: vec,
-				metadata: {
-					answer_id: id,
-					subject: body.subject,
-					numbers_sig: sig,
-					operation_sig: operationSig(q),
-					text: q,
-				},
-			},
-		]);
+		// Write the cache entries after the response is sent. The ans: entry is
+		// written before the vector so a semantic match can always find its answer.
+		ctx.waitUntil(
+			(async () => {
+				await env.CACHE.put("ans:" + id, answer, { expirationTtl: 60 * 60 * 24 * 90 });
+				await env.CACHE.put(exactKey, answer, { expirationTtl: 60 * 60 * 24 * 90 });
+				await env.VECTORIZE.upsert([
+					{
+						id,
+						values: vec,
+						metadata: {
+							answer_id: id,
+							subject: body.subject,
+							numbers_sig: sig,
+							operation_sig: operationSig(q),
+							text: q,
+						},
+					},
+				]);
+			})().catch((err) => console.error("Background cache write failed:", err))
+		);
 
 		bump(env, ctx, "miss", Date.now() - start);
 
