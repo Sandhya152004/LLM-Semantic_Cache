@@ -93,7 +93,12 @@ function cosine(a: number[], b: number[]): number {
 	return dot / (Math.sqrt(na) * Math.sqrt(nb));
 }
 
-const LLM_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8";
+// @cf/meta/llama-3.1-8b-instruct-fp8 was deprecated on 2026-11-20.
+const LLM_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
+
+// Workers AI pricing for LLM_MODEL (USD per million tokens).
+const LLM_INPUT_COST_PER_MILLION = 0.27;
+const LLM_OUTPUT_COST_PER_MILLION = 0.85;
 
 const STATS_KEY = "stats-clean1";
 
@@ -216,11 +221,14 @@ async function readStats(env: any) {
 	/*
 	 * Estimated LLM pricing used by this project.
 	 */
-	const INPUT_COST_PER_MILLION = 0.152;
-	const OUTPUT_COST_PER_MILLION = 0.287;
+	const INPUT_COST_PER_MILLION = LLM_INPUT_COST_PER_MILLION;
+	const OUTPUT_COST_PER_MILLION = LLM_OUTPUT_COST_PER_MILLION;
 
 	/*
 	 * Measured baseline LLM request.
+	 * These token counts were measured on the previous model
+	 * (@cf/meta/llama-3.1-8b-instruct-fp8) and have not been
+	 * re-measured on the current LLM_MODEL.
 	 */
 	const baselinePromptTokens = 50;
 	const baselineCompletionTokens = 223;
@@ -602,8 +610,8 @@ async function handleRequest(request: Request, env: any, ctx: any): Promise<Resp
 		const completionTokens = llm.usage?.completion_tokens ?? 0;
 
 		const llmCostUsd =
-			(promptTokens / 1_000_000) * 0.152 +
-			(completionTokens / 1_000_000) * 0.287;
+			(promptTokens / 1_000_000) * LLM_INPUT_COST_PER_MILLION +
+			(completionTokens / 1_000_000) * LLM_OUTPUT_COST_PER_MILLION;
 
 		const id = crypto.randomUUID();
 		bumpOp(env, ctx, "kv_writes");

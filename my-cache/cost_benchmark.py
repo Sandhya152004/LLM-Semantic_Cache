@@ -167,6 +167,7 @@ def ask(question, subject, label):
 # LLM COST CALCULATION
 # =========================================================
 
+# Prices for @cf/meta/llama-3.1-8b-instruct-fp8 (retired); results in cost_benchmark_results.csv were measured with this model.
 INPUT_PRICE_PER_MILLION = 0.152
 OUTPUT_PRICE_PER_MILLION = 0.287
 
