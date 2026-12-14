@@ -352,6 +352,51 @@ const json = (data: any, init: ResponseInit = {}) =>
 		},
 	});
 
+const DEFAULT_SUBJECT = "general";
+
+type ParsedBody = {
+	question: string;
+	subject: string;
+	compare_to?: string;
+	debug?: boolean;
+};
+
+class BadRequestError extends Error {}
+
+async function parseBody(request: Request): Promise<ParsedBody> {
+	let raw: unknown;
+	try {
+		raw = await request.json();
+	} catch {
+		throw new BadRequestError("Request body must be valid JSON");
+	}
+
+	if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+		throw new BadRequestError("Request body must be a JSON object");
+	}
+
+	const b = raw as Record<string, unknown>;
+
+	if (typeof b.question !== "string" || !b.question.trim()) {
+		throw new BadRequestError("'question' is required and must be a non-empty string");
+	}
+
+	const subject =
+		typeof b.subject === "string" && b.subject.trim()
+			? b.subject.trim()
+			: DEFAULT_SUBJECT;
+
+	return {
+		question: b.question,
+		subject,
+		compare_to:
+			typeof b.compare_to === "string" && b.compare_to.trim()
+				? b.compare_to
+				: undefined,
+		debug: b.debug === true,
+	};
+}
+
 export default {
 	async fetch(request: Request, env: any, ctx: any): Promise<Response> {
 		if (request.method === "OPTIONS") {
@@ -359,18 +404,27 @@ export default {
 				headers: corsHeaders,
 			});
 		}
+		try {
+			return await handleRequest(request, env, ctx);
+		} catch (err) {
+			if (err instanceof BadRequestError) {
+				return json({ error: err.message }, { status: 400 });
+			}
+			console.error("Unhandled worker error:", err);
+			const message = err instanceof Error ? err.message : String(err);
+			return json({ error: message || "Internal error" }, { status: 500 });
+		}
+	},
+};
+
+async function handleRequest(request: Request, env: any, ctx: any): Promise<Response> {
 		const url = new URL(request.url);
 		if (request.method === "GET" && url.pathname === "/stats") {
 			return json(await readStats(env));
 		}
 		const start = Date.now();
 
-		const body = (await request.json()) as {
-			question: string;
-			subject: string;
-			compare_to?: string;
-			debug?: boolean;
-		};
+		const body = await parseBody(request);
 
 		const q = normalize(body.question);
 		const sig = numbersSig(q);
@@ -519,7 +573,7 @@ export default {
 					Date.now() - start
 				);
 
-				return Response.json({
+				return json({
 					answer: ans,
 					path: "semantic-hit",
 					score: eligible.score,
@@ -587,5 +641,4 @@ export default {
 
 			estimated_llm_cost_usd: llmCostUsd,
 		});
-	},
-};
+}

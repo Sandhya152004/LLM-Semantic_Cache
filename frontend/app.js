@@ -87,10 +87,22 @@ async function askQuestion() {
       body: JSON.stringify({ question, subject, debug: false })
     });
 
-    const data = await response.json();
+    const text = await response.text();
+    let data = null;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = null;
+    }
 
-    if (!response.ok) {
-      throw new Error(data.error || `Request failed (${response.status})`);
+    if (!response.ok || data === null) {
+      const status = `HTTP ${response.status}${response.statusText ? " " + response.statusText : ""}`;
+      const detail = data && data.error
+        ? data.error
+        : (text.trim() ? text.trim().slice(0, 1000) : "(empty response body)");
+      const err = new Error(`${status}: ${detail}`);
+      err.isHttpError = true;
+      throw err;
     }
 
     showResult(data);
@@ -99,8 +111,9 @@ async function askQuestion() {
     resultTitle.textContent = "Request failed";
     pathBadge.textContent = "ERROR";
     pathBadge.className = "path-badge miss";
-    answerEl.textContent =
-      `${error.message}\n\nIf the Worker is healthy, this is likely a CORS configuration issue when the UI is hosted on a different origin.`;
+    answerEl.textContent = error.isHttpError
+      ? error.message
+      : `${error.message}\n\nIf the Worker is healthy, this is likely a CORS configuration issue when the UI is hosted on a different origin.`;
     metricsEl.innerHTML = "";
   } finally {
     askBtn.disabled = false;
