@@ -337,7 +337,7 @@ async function realLLM(
 
 	const res = await env.AI.run(LLM_MODEL, {
 		messages,
-		max_tokens: 250,
+		max_tokens: 400,
 		temperature: 0.2,
 		// Gemma 4 reasons before answering by default; with thinking on, the whole
 		// token budget went to hidden reasoning and the answer came back empty.
