@@ -270,6 +270,67 @@ textarea {
   font-size: 14px;
 }
 
+/* Rendered Markdown answers (errors keep the pre-wrap plain-text style above) */
+.answer.markdown { white-space: normal; overflow-wrap: anywhere; }
+.answer.markdown > :first-child { margin-top: 0; }
+.answer.markdown > :last-child { margin-bottom: 0; }
+.answer.markdown p { margin: 0 0 10px; }
+.answer.markdown h1,
+.answer.markdown h2,
+.answer.markdown h3,
+.answer.markdown h4,
+.answer.markdown h5,
+.answer.markdown h6 {
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  margin: 16px 0 8px;
+}
+.answer.markdown h1 { font-size: 18px; }
+.answer.markdown h2 { font-size: 16px; }
+.answer.markdown h3 { font-size: 15px; }
+.answer.markdown h4,
+.answer.markdown h5,
+.answer.markdown h6 { font-size: 14px; }
+.answer.markdown ul,
+.answer.markdown ol { margin: 0 0 10px; padding-left: 22px; }
+.answer.markdown li { margin: 3px 0; }
+.answer.markdown li > p { margin: 0; }
+.answer.markdown li::marker { color: var(--muted); }
+.answer.markdown strong { color: var(--text); font-weight: 700; }
+.answer.markdown em { color: #e8eaee; }
+.answer.markdown a { color: var(--accent-2); }
+.answer.markdown code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  background: #161a23;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.answer.markdown pre {
+  background: #161a23;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  margin: 0 0 10px;
+}
+.answer.markdown pre code { background: none; border: 0; padding: 0; }
+.answer.markdown blockquote {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+.answer.markdown table { border-collapse: collapse; margin: 0 0 10px; }
+.answer.markdown th,
+.answer.markdown td { border: 1px solid var(--border); padding: 4px 8px; }
+.answer.markdown hr { border: 0; border-top: 1px solid var(--border); margin: 14px 0; }
+.answer.markdown .katex { color: var(--text); font-size: 1.05em; }
+.answer.markdown .katex-display { margin: 8px 0 12px; overflow-x: auto; overflow-y: hidden; }
+.answer.markdown .katex-display + br { display: none; }
+
 .metrics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
